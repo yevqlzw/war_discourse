@@ -32,3 +32,5 @@ Data_parsing/data/reactions/reactions_ft.csv
 # службові папки Python і Jupyter
 __pycache__/
 .ipynb_checkpoints/
+# local backups of the HW4 report
+hw4_report/backup/
