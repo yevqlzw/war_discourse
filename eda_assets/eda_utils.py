@@ -522,13 +522,29 @@ def load_data():
 
 # ---------------------------------------------------------------- statistics
 def net_table(df, keys):
-    """Weighted share of negative/positive statements and net tone with a standard error, by keys."""
-    v = df["v"].to_numpy().astype(float)
-    w = df["w"].to_numpy().astype(float)
-    t = df[keys].reset_index(drop=True)
-    t["sw"], t["swv"], t["sw2"], t["sw2v"], t["sw2v2"] = w, w * v, w * w, w * w * v, w * w * v * v
-    t["neg"], t["pos"], t["n"] = w * (v < 0), w * (v > 0), 1
-    g = t.groupby(keys, observed=True).sum()
+    """Weighted share of negative/positive statements and net tone with a standard error, by keys.
+
+    Sums are taken with np.bincount over group codes, so no wide temporary table is built:
+    RC has millions of pairs and the notebook has to fit into the RAM of an ordinary laptop."""
+    grp = df[keys].groupby(keys, observed=True, sort=True)
+    codes = grp.ngroup().to_numpy()
+    index = grp.size().index
+    del grp
+    v = df["v"].to_numpy(dtype=float)
+    w = df["w"].to_numpy(dtype=float)
+    ok = codes >= 0                         # rows with a missing key (code -1 or NaN) belong to no group
+    if not ok.all():
+        codes, v, w = codes[ok], v[ok], w[ok]
+    codes = codes.astype(np.intp, copy=False)
+
+    def total(x):
+        return np.bincount(codes, weights=x, minlength=len(index))
+
+    w2 = w * w
+    g = pd.DataFrame({"n": np.bincount(codes, minlength=len(index)),
+                      "sw": total(w), "swv": total(w * v), "sw2": total(w2),
+                      "sw2v": total(w2 * v), "sw2v2": total(w2 * v * v),
+                      "neg": total(w * (v < 0)), "pos": total(w * (v > 0))}, index=index)
     g["net"] = g["swv"] / g["sw"]
     var = (g["sw2v2"] - 2 * g["net"] * g["sw2v"] + g["net"] ** 2 * g["sw2"]) / g["sw"] ** 2
     g["se"] = np.sqrt(var.clip(lower=0))
