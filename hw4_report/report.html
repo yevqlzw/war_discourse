@@ -25,6 +25,8 @@
   .kicker { font-size: 8.4pt; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
   ul, ol { margin: 0.2em 0 0.7em 0; padding-left: 1.25em; }
   li { margin-bottom: 0.28em; }
+  ol.keep li:last-child { break-before: avoid; }
+  ol.keep li { break-inside: avoid; }
   strong { font-weight: 650; }
 
   /* title page */
@@ -304,7 +306,7 @@
     for it.</p>
 
   <h2>2.6 Limitations</h2>
-  <ol>
+  <ol class="keep">
     <li><strong>Reddit is not the public.</strong> Its users are mostly young, English-speaking and based in the United
       States. Only 5% of records reveal the author's country, and among those, Americans and Ukrainians dominate. Our
       findings describe how this audience talked about the war, not world opinion, and not what the citizens of the
@@ -418,7 +420,7 @@
     (+7.9), Estonia (+7.5), Norway (+7.1), Poland (+6.6) and Latvia (+5.8)</strong> (Figure 6); outside Europe, Canada
     (+8.1) was as warm. But the same six were already the six least criticised countries of our set in 2019, when all
     of them stood between −2 and +2 and most of Europe was negative. The war lifted almost everyone: of the 26
-    countries and organisations we compare (Section 2.4), 22 warmed, by a median of 6 points, and each of the six
+    countries and organisations we compare (Section 2.4), 22 warmed, by a median of about 5.5 points, and each of the six
     gained a typical 5 to 10 (Figure 7). The ranking itself barely moved; across the 26, the rank correlation between
     2019 and wartime 2022 is 0.75. On the map of Europe the change is hard to
     miss — in 2019 almost the whole continent is a pale pink, in 2022 the north-east turns green — but the north-east
@@ -445,13 +447,27 @@
 
   <p>The real movement in the ranking came from four countries: the USA, Turkey, Canada and the UK. The USA gained 20 points (from −23 to −4),
     Turkey 19, Canada 15 and the UK 14 (Figure 7). Among the 26 (without Ukraine and Russia), Canada climbed from 14th
-    to 2nd place, the UK from 19th to 10th and Turkey from 23rd to 12th. The USA still ends the year slightly negative, because much of the
+    to 2nd place, the UK from 19th to 10th and Turkey from 23rd to 12th. Israel gained almost as much as the UK (14
+    points, from −23 to −9), but started so low that it climbed only from 25th to 20th and stayed among the most
+    criticised countries. The USA still ends the year slightly negative, because much of the
     talk about it is Americans criticising their own government — a habit the war softened but did not end. Germany
     improved too, from −17 to −11, but remained among the most criticised countries, mostly for its hesitation over
     weapons and its dependence on Russian gas.</p>
 
   <blockquote class="neg">"I am beyond furious at Germany … Ukraine could've saved so many more lives with more equipment."
     <span class="who">r/worldnews, 26 February 2022</span></blockquote>
+
+  <figure>
+    <figcaption><span class="fn">Figure 7</span>
+      <span class="ft">Almost every country warmed; Hungary lost 18 points of net tone, more than any other country</span>
+      <span class="fs">Change in net tone from 2019 to 2022 (from 24 February), percentage points, with thread-clustered
+        95% confidence intervals, for the 26 countries and organisations we compare (Section 2.4) plus Ukraine and
+        Russia. Green = warmed, pink = cooled, grey = the interval includes zero. Bold: countries whose change is
+        discussed in Sections 3.2–3.4 (Finland, Poland and the other neighbours are discussed for their level, shown in
+        Figure 6).
+        Iran's change is the least robust (Section 4.4).</span></figcaption>
+    <img src="figures/fig09_tone_change.png" alt="Change in net tone by country">
+  </figure>
 
   <h2>3.4 Spoilers: who Reddit turned against</h2>
   <p>At the other end of Figure 7 stands Hungary, which fell further than any other country: from −14 in 2019 to −32 in
@@ -474,15 +490,7 @@
     r/europe that month captures the mood: "Polish govt still seems much more credible than the Iranian terrorist
     state."</p>
 
-  <figure class="narrow">
-    <figcaption><span class="fn">Figure 7</span>
-      <span class="ft">Almost every country warmed; Hungary lost 18 points of net tone, more than any other country</span>
-      <span class="fs">Change in net tone from 2019 to 2022 (from 24 February), percentage points, with thread-clustered
-        95% confidence intervals, for the 26 countries and organisations we compare (Section 2.4) plus Ukraine and
-        Russia. Green = warmed, pink = cooled, grey = the interval includes zero. Bold: countries discussed in the text.
-        Iran's change is the least robust (Section 4.4).</span></figcaption>
-    <img src="figures/fig09_tone_change.png" alt="Change in net tone by country">
-  </figure>
+  
 
   <p>Is a country liked simply because it is talked about? One might expect that the countries that suddenly became
     more visible would also gain sympathy. They did not. Across the 22 countries and organisations of our original set, the change in attention and the change in
@@ -514,8 +522,9 @@
 
   <p>These are associations, not proof of cause: news coverage, who joined the conversation in 2022 and coordinated
     activity could all play a part. What the data do show is inertia. The war raised the tone towards almost every
-    country, and the countries that rose or fell most in the ranking — the USA, Turkey, Canada and the UK up; Hungary, Belarus,
-    Iran and India down — are the ones whose role in the war was most discussed. Below that level, how Reddit spoke
+    country. The largest changes in net tone — the USA, Turkey, Canada, Israel and the UK up by 14 to 20 points,
+    Hungary down by 18 — concern countries whose role in the war was widely reported; in the ranking, the largest
+    falls were those of Belarus (from 10th to 21st) and India (from 16th to 23rd). Below that level, how Reddit spoke
     about a country in 2022 was largely how it had spoken about it in 2019.</p>
 
   <h2>3.5 Weapons: what the lasting conversation was about</h2>
@@ -685,8 +694,9 @@
     therefore, if anything, understated. To see how large the bias could be, we corrected the model's shares with its
     confusion matrix. Ukraine's wartime net tone becomes +39 instead of +19 (95% CI +28 to +56), Russia's −71 instead
     of −48, and Ukraine's rise since 2019 grows from 16 to about 30 points. The correction assumes the same errors for
-    every country and pushes some shares to zero, so we use it only to show the direction of the bias: both the levels
-    and the changes in this report are conservative. Russia is the hardest target — only two labels in three are
+    every country and pushes some shares to zero, so we use it only to show the direction of the bias: the gap
+    between Ukraine and Russia and the large changes (Ukraine, Hungary) are conservative; smaller changes, such as
+    Russia's, are discussed in the next paragraph. Russia is the hardest target — only two labels in three are
     right — so its level is the least certain number in this report.</p>
   <p>Comparisons between 2019 and 2022 also assume that the model errs in the same way in both years. On the gold pairs
     its accuracy is indeed similar: 0.76 in 2019 (93 pairs), 0.72 before the invasion (58) and 0.78 in wartime (238). Its
@@ -694,7 +704,8 @@
     points between the years could come from the model alone. Over all gold pairs, the difference in bias between 2019
     and wartime is −7.7 points with a 95% interval from −19 to +4: not significant, but too uncertain to exclude a
     shift of a few points. Hungary's fall (−18) and the warming towards Ukraine (+16) are far larger than this; the
-    smaller changes, such as Belarus (−4.6) and the Nordic and Baltic countries (+5.5 to +9.5), are not.</p>
+    smaller changes, such as Russia (−6.9), Belarus (−4.6) and the Nordic and Baltic countries (+5.5 to +9.5), are
+    not.</p>
   <p>Levels are no safer. The model's bias differs by country, and the gold sample contains no pairs at all for
     Finland, Norway or the Baltic states, so the gaps of two or three points that separate them from Sweden or Canada
     cannot be read as real differences. What a country-specific bias does <em>not</em> affect is the comparison of a
@@ -800,8 +811,9 @@
   <p>Our single most important insight is that attention and judgement run on different clocks. Attention follows
     events and fades within days; judgement, once formed, holds. Warmth towards Ukraine set in at the end of February
     2022 and did not fade with the headlines; towards other countries, the war raised almost every tone but left the
-    2019 ranking largely in place, and neither attention nor aid explains well how far a country moved. Only countries whose role in the war was itself the news —
-    the USA, Turkey, Canada and the UK upward, Hungary downward — changed their place markedly. We cannot prove causes, but for
+    2019 ranking largely in place, and neither attention nor aid explains well how far a country moved. The largest
+    changes in net tone — the USA, Turkey, Canada, Israel and the UK upward, Hungary downward — concern countries
+    whose role in the war was itself in the news. We cannot prove causes, but for
     anyone reading online opinion, a spike in attention is a poor guide to a lasting change in judgement.</p>
 
   <p>Several questions remain open. <strong>Did it last?</strong> Our data end in December 2022; the failed

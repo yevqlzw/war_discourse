@@ -375,15 +375,15 @@ def fig_tone_change():
     # all 26 countries and organisations of the comparison set (Section 2.4) plus Ukraine and Russia;
     # colour = direction of the change (grey when the 95% CI includes zero), bold = named in the text
     c = c.sort_values("change")
-    named = ["USA", "Turkey", "Canada", "UK", "Hungary", "Belarus", "Ukraine", "Russia"]
-    fig, ax = plt.subplots(figsize=(6.6, 6.4))
+    named = ["USA", "Turkey", "Canada", "Israel", "UK", "Hungary", "Belarus", "Iran", "Ukraine", "Russia"]
+    fig, ax = plt.subplots(figsize=(7.0, 6.2))
     for i, (e, r) in enumerate(c.iterrows()):
         col = POS if r["lo"] > 0 else NEG if r["hi"] < 0 else GREY
         ax.plot([r["lo"], r["hi"]], [i, i], color=col, lw=1.5, alpha=0.75)
         ax.scatter(r["change"], i, s=40 if e in named else 30, color=col, zorder=3, edgecolor=SURFACE, lw=1)
         ax.text(r["hi"] + 0.6 if r["change"] >= 0 else r["lo"] - 0.6, i, signed(r["change"], 1), va="center",
-                ha="left" if r["change"] >= 0 else "right", fontsize=7.6, color=INK2)
-    ax.set_yticks(range(len(c)), c.index, fontsize=8.4)
+                ha="left" if r["change"] >= 0 else "right", fontsize=8.2, color=INK2)
+    ax.set_yticks(range(len(c)), c.index, fontsize=9)
     for lab in ax.get_yticklabels():
         if lab.get_text() in named:
             lab.set_color(INK)
