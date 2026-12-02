@@ -7,7 +7,7 @@
   @page { size: A4; margin: 19mm 20mm 20mm 20mm;
           @bottom-right { content: counter(page); font: 8.5pt "Segoe UI", sans-serif; color: #898781; } }
   @page :first { @bottom-right { content: none; } }
-  :root { --ink: #1b1b19; --ink2: #52514e; --muted: #898781; --rule: #e1e0d9; --blue: #2a78d6; --pink: #c2477a;
+  :root { --ink: #1b1b19; --ink2: #52514e; --muted: #898781; --rule: #e1e0d9; --blue: #9a6a00; --pink: #d6457f;
           --wash: #f4f3ef; }
   * { box-sizing: border-box; }
   html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -72,10 +72,10 @@
   th { text-align: left; font-weight: 650; color: var(--ink2); border-bottom: 1.2px solid var(--ink2); padding: 1.3mm 2mm; }
   td { border-bottom: 1px solid var(--rule); padding: 1.2mm 2mm; vertical-align: top; }
   td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  tr.hl td { background: #eef4fc; }
-  tr.hlp td { background: #faeef3; }
-  .refs p { padding-left: 6mm; text-indent: -6mm; font-size: 8.6pt; line-height: 1.38; margin-bottom: 0.35em; }
-  .toc { font-size: 10.4pt; line-height: 1.9; margin-top: 4mm; }
+  tr.hl td { background: #e9f4ee; }
+  tr.hlp td { background: #fbe9f0; }
+  .refs p { padding-left: 6mm; text-indent: -6mm; font-size: 8.3pt; line-height: 1.3; margin-bottom: 0.25em; }
+  .toc { font-size: 10.2pt; line-height: 1.6; margin-top: 3mm; }
   .toc span { color: var(--muted); display: inline-block; width: 9mm; }
 </style>
 </head>
@@ -85,7 +85,7 @@
 <div class="cover">
   <div class="kicker">Computational Social Science · Behavioural research report · Team 12</div>
   <h1>Attention Fades, Sympathy Stays</h1>
-  <div class="sub">In 2022, Reddit's attention to Ukraine halved within eleven days of the invasion, but its sympathy for Ukraine rose in one step and held all year</div>
+  <div class="sub">In 2022, Reddit's attention to Ukraine halved within eleven days of the invasion, but its sympathy for Ukraine jumped within a week and held all year</div>
   <div class="bar"></div>
   <div class="desc">A behavioural study of 7.8 million Reddit posts and comments about Ukraine, comparing peacetime 2019
     with the year of Russia's full-scale invasion.</div>
@@ -117,28 +117,30 @@
 
   <div class="stats">
     <div class="stat"><div class="v">55×</div><div class="l">more posts and comments a day about Ukraine after the invasion than in 2019</div></div>
-    <div class="stat"><div class="v">+2 → +18</div><div class="l">net tone towards Ukraine, 2019 vs wartime 2022 (percentage points)</div></div>
+    <div class="stat"><div class="v">+2 → +19</div><div class="l">net tone towards Ukraine, 2019 vs wartime 2022 (percentage points)</div></div>
     <div class="stat"><div class="v">11 days</div><div class="l">for daily attention to fall to half of its peak after the invasion</div></div>
     <div class="stat neg"><div class="v">−18</div><div class="l">points of net tone lost by Hungary — the sharpest fall of any country</div></div>
   </div>
 
   <p><strong>Key findings.</strong></p>
   <ol>
-    <li><strong>Ukraine became a main story.</strong> The discussion grew from 420 records a day in 2019 — when almost
-      a third of it was really about the US impeachment — to 23,082 a day after the invasion. It peaked three days into
-      the war, halved within eleven days, and never fell back to peacetime levels.</li>
-    <li><strong>Weapons.</strong> Talk about Ukraine's weapons, both those it was sent and those it used, grew from about
-      0.2% of all records in 2019 to at least 4% in wartime. We measured it with a keyword list checked by hand on 150
-      records and corrected every share for the list's accuracy.</li>
-    <li><strong>Sympathy for Ukraine rose in one step and stayed.</strong> Net tone towards Ukraine rose from +2 in
-      2019 to +18 at the end of February 2022 and held between +18 and +20 every month until December, long after
-      attention had faded; towards Russia it fell from −41 to −48. Checks of the model suggest both shifts are, if
+    <li><strong>Attention: Ukraine became a main story, then faded fast.</strong> The discussion grew from 420 records
+      a day in 2019 — when almost a third of it was really about the US impeachment — to 23,082 a day after the
+      invasion. It peaked three days into the war, halved within eleven days, and never fell back to peacetime levels.</li>
+    <li><strong>Sympathy for Ukraine jumped within a week and stayed.</strong> Net tone towards Ukraine averaged +2 in
+      2019 and rose to +6…+9 in January 2022; in the week of the invasion it jumped to +21 and then held between +16
+      and +25 every week until December (average +19), long after attention had faded. Towards Russia it fell from −41
+      to −48. Checks of the model suggest both shifts are, if
       anything, understated.</li>
     <li><strong>Other countries: everyone warmed, the ranking held, Hungary fell.</strong> 18 of the 22 most-discussed
       countries were discussed more warmly in wartime, but their order barely changed (rank correlation 0.75 between
-      2019 and 2022): Finland, the Baltic states, Norway and Poland were the warmest both before and during the war. The
-      big military powers climbed most (Canada from 14th to 2nd, the UK from 19th to 10th). Hungary fell further than
-      any other country, from −14 to −32, and ended the year as coldly discussed as China.</li>
+      2019 and 2022): Finland, the Baltic states, Norway and Poland, among the least criticised countries in 2019, were
+      the warmest in wartime. The USA, Turkey, Canada and the UK climbed most (Canada from 14th to 2nd, the UK from 19th to 10th).
+      Hungary fell further than any other country, from −14 to −32, and ended the year as coldly discussed as China.</li>
+    <li><strong>Weapons.</strong> The conversation that remained after the first weeks turned to the means of fighting:
+      talk about Ukraine's weapons, both those it was sent and those it used, grew from about 0.2% of all records in
+      2019 to at least 4% in wartime. We measured it with a keyword list checked by hand on 150 records and corrected
+      every share for the list's accuracy.</li>
     <li><strong>Praise for Ukraine was upvoted more than hostility to Russia.</strong> Comments praising Ukraine reached
       the top 10% of upvotes in 11.9% of cases, against 10.1% for neutral ones; attacks on Russia did only slightly better
       than neutral comments (10.8% vs 9.9%). This is an association: we cannot rule out that such comments were simply
@@ -146,7 +148,7 @@
   </ol>
 
   <p><strong>Why it matters.</strong> Attention and judgement ran on different clocks: an English-speaking audience of
-    millions stopped reading about the war within weeks but kept taking Ukraine's side all year. Judgements of other
+    millions stopped writing about the war within weeks but kept taking Ukraine's side all year. Judgements of other
     countries proved just as sticky. The countries that gave Ukraine the most aid relative to their economy were
     discussed most warmly in wartime, but they had already been discussed most warmly in 2019, before giving anything,
     and the change in tone was only weakly related to aid. Wartime tone towards a country therefore reflects old
@@ -165,17 +167,18 @@
     <span>2</span>Data and Methods<br>
     <span>3</span>Findings<br>
     <span></span>3.1 From Washington to the front line<br>
-    <span></span>3.2 Weapons: how the war was talked about<br>
+    <span></span>3.2 Sympathy stays: Ukraine and Russia<br>
     <span></span>3.3 Neighbours: warm before the war, warmer during it<br>
     <span></span>3.4 Spoilers: who Reddit turned against<br>
-    <span></span>3.5 What gets upvoted<br>
+    <span></span>3.5 Weapons: what the lasting conversation was about<br>
+    <span></span>3.6 What gets upvoted<br>
     <span>4</span>Evidence for the Key Findings<br>
     <span>5</span>Conclusions<br>
     <span></span>References<br>
     <span></span>Appendix
   </div>
 
-  <h1 style="margin-top: 14mm;"><span class="num">1</span>Introduction</h1>
+  <h1 style="margin-top: 8mm;"><span class="num">1</span>Introduction</h1>
   <p class="lead">Before 24 February 2022, most Reddit users met Ukraine as a supporting character in someone else's
     story: a phone call between Donald Trump and Volodymyr Zelensky, and the impeachment that followed. A year later
     Ukraine was the story — roughly one in four of everything posted on r/worldnews, one of the largest communities on
@@ -184,13 +187,16 @@
     do they talk about? Which countries do they praise, and which do they turn against? And which statements rise to the
     top of the vote rankings? Our project followed discussions about Ukraine's allies, international support for Ukraine and
     reactions to Russian aggression across seven Reddit communities. Of the many patterns we explored, this report keeps
-    the ones that are both the clearest and the best supported by evidence. They answer four questions:</p>
+    the ones that are both the clearest and the best supported by evidence. They answer five questions; the first two
+    carry the main message of the report, that attention fades while sympathy stays:</p>
   <ol>
     <li><strong>Attention.</strong> How much did the discussion grow, where did it move, and how long did it last?</li>
-    <li><strong>Weapons.</strong> What did people discuss when they discussed support for Ukraine?</li>
-    <li><strong>Neighbours and spoilers.</strong> How did the tone towards Ukraine, Russia and other countries change,
-      and did it follow each country's stance on the war?</li>
-    <li><strong>Upvotes.</strong> Which statements were upvoted most?</li>
+    <li><strong>Sympathy.</strong> How did the tone towards Ukraine and Russia change, and did it last as long as the
+      attention?</li>
+    <li><strong>Other countries.</strong> How did the tone towards other countries change, and did it follow what each
+      country did?</li>
+    <li><strong>Weapons.</strong> What did the conversation that remained talk about?</li>
+    <li><strong>Upvotes.</strong> Which statements rose to the top of the vote rankings?</li>
   </ol>
   <p>Section 2 describes the data and how we measured each of these. Section 3 tells the story the data tell, one
     question at a time. Section 4 shows, for each finding, why we believe it is not noise or an artefact of our
@@ -282,9 +288,10 @@
   <p>Three parts of the pipeline rely on automatic decisions, and each was checked against a labelled sample. The
     <strong>tone model</strong> was tested on 389 hand-labelled statements it never saw in training. The
     <strong>keyword list for military support</strong> — the basis of our weapons finding — was checked by the first
-    author on 150 records, labelled blind to the keyword decision. The <strong>topic filter</strong> was checked on 201
-    records labelled by an AI model (Claude), also blind, with a written reason for each decision published in the
-    repository. The results are in Section 4; the short version is that the tone model and the filter are reliable
+    author on 150 records, labelled blind to the keyword decision. The <strong>topic filter</strong> was checked by hand
+    on 201 records: an AI model (Claude) first proposed a label for each record, blind to the filter's decision, and the
+    first author then reviewed every one of the 201 labels; the labels and a written reason for each decision are
+    published in the repository. The results are in Section 4; the short version is that the tone model and the filter are reliable
     enough for our claims, while the keyword list is reliable for wartime but not for 2019, which is why we correct
     for it.</p>
 
@@ -305,9 +312,9 @@
       comparisons between periods are less affected.</li>
     <li><strong>Scores are a snapshot.</strong> Upvotes were recorded when the archive was collected, not at a fixed
       age of the comment. Comparing comments within the same week reduces this bias but does not remove it.</li>
-    <li><strong>Associations, not causes.</strong> We show that tone towards a country moved together with its stance
-      on the war, not that the stance caused it. News coverage, changes in who took part in the conversation and
-      coordinated activity may all play a part.</li>
+    <li><strong>Associations, not causes.</strong> Every link we report — between attention and tone, or between a
+      country's aid and how warmly it was discussed — is an association, not proof of cause. News coverage, changes in
+      who took part in the conversation and coordinated activity may all play a part.</li>
     <li><strong>One year of war.</strong> Our data end on 31 December 2022, so we cannot say whether these patterns
       lasted.</li>
   </ol>
@@ -329,8 +336,8 @@
   <figure>
     <figcaption><span class="fn">Figure 2</span>
       <span class="ft">In autumn 2019, most "Ukraine" talk on Reddit was really about the US impeachment</span>
-      <span class="fs">Records per week in 2019, split into US domestic politics (pink) and all other records about
-        Ukraine and Russia (violet). Numbered lines mark the events listed under the chart.</span></figcaption>
+      <span class="fs">Records per week in 2019, split into US domestic politics (yellow) and all other records about
+        Ukraine and Russia (grey). Dotted lines mark key events.</span></figcaption>
     <img src="figures/fig02_2019_us_politics.png" alt="2019 weekly records">
   </figure>
 
@@ -347,8 +354,8 @@
     <figcaption><span class="fn">Figure 3</span>
       <span class="ft">Attention peaked three days into the invasion, halved within eleven days and never returned to
         peacetime levels</span>
-      <span class="fs">Records per day in 2022 (light bars) and the 7-day average (line). For comparison, 2019 averaged
-        420 records a day. Numbered lines mark the events listed under the chart.</span></figcaption>
+      <span class="fs">Records per day in 2022 (light area) and the 7-day average (line), log scale. Dashed line: the
+        2019 average of 420 records a day.</span></figcaption>
     <img src="figures/fig03_daily_2022.png" alt="Daily records 2022">
   </figure>
 
@@ -356,15 +363,18 @@
     in the same month shows how deeply the war entered general conversation (Figure 4). On r/worldnews the share rose
     from 0.9% in 2019 to 23.8% between March and December 2022 — roughly one comment in four. On r/geopolitics it rose
     from 4% to 38%, on r/CredibleDefense from 3% to 42%. Since our filter misses about half of the short replies in war
-    threads, the true shares were probably higher still. Only the communities that had always been about Ukraine show
-    no jump: r/ukraine went from 51% to 44%.</p>
+    threads, the true shares were probably higher still. The two communities dedicated to Ukraine show the opposite:
+    r/ukraine fell from 51% to 44% and r/UkrainianConflict from 73% to 48%. They did not lose interest in Ukraine.
+    The fall shows that our filter works differently in the two years: in 2022 it keeps only about half of the
+    relevant records, because many replies in war threads carry no topic word of their own, while in 2019 none of the
+    dropped records we checked by hand was relevant (Section 4.6). The rise in the general communities is therefore, if anything, understated.</p>
 
   <figure>
     <figcaption><span class="fn">Figure 4</span>
       <span class="ft">The war took over general news communities: Ukraine went from 1% to 24% of everything posted on
         r/worldnews</span>
-      <span class="fs">Share of all posts and comments in each community that is about Ukraine, by month; grey = 2019,
-        blue = 2022. Each panel has its own vertical scale.</span></figcaption>
+      <span class="fs">Share of all posts and comments in each community that is about Ukraine: 2019 (grey) and
+        March–December 2022 (yellow). The two communities dedicated to Ukraine are shown below the line.</span></figcaption>
     <img src="figures/fig04_share_of_activity.png" alt="Share of activity">
   </figure>
 
@@ -375,88 +385,44 @@
     invasion was watched, shared and argued over on a scale no later event came close to. But the baseline moved for
     good: a topic that had been a footnote became something a large audience followed every day.</p>
 
-  <h2>3.2 Weapons: how the war was talked about</h2>
-  <p>The vocabulary of the conversation changed completely. Comparing which words are most typical of each period
-    (weighted log-odds; Monroe, Colaresi and Quinn, 2008), the language of 2019 is that of a frozen conflict and of
-    history — <em>Crimea</em>, <em>annexation</em>, <em>Georgia</em>, <em>Soviet</em>, <em>elections</em>. The language of
-    wartime 2022 is <em>weapons</em>, <em>soldiers</em>, <em>artillery</em>, <em>civilians</em> and <em>nukes</em>. Putin
-    replaced Trump as the name the conversation turned around: 163 mentions per 1,000 records in wartime, against 13
-    for Trump.</p>
-  <p>Weapons, in particular, became one of the main subjects. In 2019 only about 0.2% of all records discussed
-    Ukraine's weapons; in wartime 2022 at least 4.4% did (Figure 5). These are deliberately conservative numbers. We
-    found weapons talk with a keyword list and then checked the list by hand: for wartime it is right three times out
-    of four, but for 2019 it mostly catches the wrong things — the Second World War "lend-lease", F-16s bought by other
-    countries. Every share is therefore multiplied by the list's measured accuracy, which removes most of the 2019
-    "weapons talk" and leaves a lower bound for 2022.</p>
-
-  <figure class="mid">
-    <figcaption><span class="fn">Figure 5</span>
-      <span class="ft">Talk about Ukraine's weapons grew from almost nothing in 2019 to at least 4% of the wartime
-        conversation</span>
-      <span class="fs">Share of core records that discuss Ukraine's weapons, corrected for keyword precision measured on
-        150 hand-labelled records; dark = support decisions, light = weapons in action; whiskers = 95% CI.</span></figcaption>
-    <img src="figures/fig05_weapons_talk.png" alt="Weapons talk">
-  </figure>
-
-  <p>The weapons in the conversation followed the course of the war almost month by month (Figure 6). In spring Reddit
-    talked about portable weapons for defence — the Stinger, the NLAW, the Javelin. In June it moved to howitzers and the
-    Turkish Bayraktar drones, in July to HIMARS, in September to Western tanks, in October to the Iranian Shahed drones
-    hitting Ukrainian cities, and in December to the Patriot air-defence system. Some of these weapons became
-    characters with their own fan clubs.</p>
-
-  <blockquote>"The HIMARS made it rain."<span class="who">r/ukraine, 2022</span></blockquote>
-
-  <figure>
-    <figcaption><span class="fn">Figure 6</span>
-      <span class="ft">The weapons Reddit talked about followed the war: anti-tank weapons in spring, HIMARS in summer,
-        air defence in winter</span>
-      <span class="fs">Weekly mentions of each weapon name per 1,000 core records in 2022 (3-week rolling average), each
-        row scaled to its own peak (= darkest). Right: week and rate of the peak. Keyword counts of weapon names.</span></figcaption>
-    <img src="figures/fig06_weapons_timeline.png" alt="Weapons timeline">
-  </figure>
-
-  <p>Why weapons? For an audience watching from afar, a named weapon system is concrete in a way a front line is not:
-    it can be counted, compared and argued about, and its arrival is news that ends well. It also gave people a way to
-    judge who was really helping — "Some of us can send HIMARS and Bayraktars," as one user wrote in July. Our hand
-    check adds a nuance: most wartime weapons talk is about weapons in action rather than about the decision to send
-    them (the light part of Figure 5). The question "who sends what" nevertheless runs through the whole year, and it
-    leads directly to how Reddit judged the countries involved.</p>
-
-  <h2>3.3 Neighbours: warm before the war, warmer during it</h2>
-  <p>Reddit's sympathy for Ukraine changed in a single step, not as a spike. Throughout 2019 the net tone towards
-    Ukraine stayed between +1 and +4: positive statements barely outnumbered negative ones. In January 2022, as the
-    threat of invasion grew, it rose to +8; in the last days of February it jumped to +18 — and then it stayed there,
-    between +18 and +20, in every month until December (Figure 7). The tone towards Russia, already the most negative of
-    any country in 2019 (about −41), fell further to between −46 and −50. Attention to the war faded after March;
+  <h2>3.2 Sympathy stays: Ukraine and Russia</h2>
+  <p>Reddit's sympathy for Ukraine changed in steps, not as a spike. Throughout 2019 the net tone towards Ukraine
+    averaged +2, with weekly values between −2 and +7: positive statements barely outnumbered negative ones. In
+    January 2022, as Russian troops gathered on the border, it rose to between +6 and +9. Then, in the week of the
+    invasion, it jumped to +21 — and it stayed there: between +16 and +25 in every week until December, for an average
+    of +19 over the war period (Figure 5). Weekly data matter here, because a monthly point for February mixes the
+    days before and after 24 February. The tone towards Russia, already the most negative of any country in 2019
+    (about −41), fell in the same week and then stayed between −44 and −52. Attention to the war faded after March;
     sympathy did not.</p>
 
   <figure>
-    <figcaption><span class="fn">Figure 7</span>
-      <span class="ft">Sympathy for Ukraine rose in one step and stayed: net tone moved from about +2 to +18 in
-        February 2022 and held all year</span>
-      <span class="fs">Monthly net tone (% positive − % negative statements, pp) towards Ukraine (blue) and Russia (grey),
-        with 95% confidence bands. Dashed line: 24 February 2022.</span></figcaption>
+    <figcaption><span class="fn">Figure 5</span>
+      <span class="ft">Sympathy for Ukraine jumped in the week of the invasion and stayed there all year</span>
+      <span class="fs">Weekly net tone (% positive − % negative statements, pp) towards Ukraine (green) and Russia (pink),
+        with thread-clustered 95% confidence bands. Dashed lines: averages for 2019 and for the war period (as in
+        Table 4). Dotted line: 24 February 2022.</span></figcaption>
     <img src="figures/fig07_tone_ukraine_russia.png" alt="Tone towards Ukraine and Russia">
   </figure>
 
+  <h2>3.3 Neighbours: warm before the war, warmer during it</h2>
   <p>The tone towards everyone else changed less than the map suggests. The countries discussed most warmly in
     wartime were Russia's neighbours on the Baltic and in the north: <strong>Finland (+8.5), Lithuania (+7.9), Estonia
-    (+7.5), Norway (+7.1), Poland (+6.6) and Latvia (+5.8)</strong> (Figure 8). But the same six countries were
+    (+7.5), Norway (+7.1), Poland (+6.6) and Latvia (+5.8)</strong> (Figure 6). But the same six countries were
     already the six most warmly discussed countries in 2019, when all of them stood between −2 and +2 and most of
     Europe was negative. The war lifted almost everyone: 18 of the 22 most-discussed countries warmed, by a median of
     5 points, and each of the six gained a typical 5 to 10. The ranking itself barely moved; across the 26 countries
     and organisations we rate, the rank correlation between 2019 and wartime 2022 is 0.75. On the map of Europe the change is hard to
-    miss — in 2019 almost the whole continent is a pale pink, in 2022 the north-east turns blue — but the north-east
+    miss — in 2019 almost the whole continent is a pale pink, in 2022 the north-east turns green — but the north-east
     was the least negative corner before the war too. Belarus, the one neighbour that stood with Russia, sits far below
     at −10.</p>
 
   <figure>
-    <figcaption><span class="fn">Figure 8</span>
-      <span class="ft">Reddit's Europe turned bluer, but its warmest corner did not change: the north-east led in 2019
+    <figcaption><span class="fn">Figure 6</span>
+      <span class="ft">Reddit's Europe turned greener, but its warmest corner did not change: the north-east led in 2019
         and in 2022</span>
       <span class="fs">Net tone by country in 2019 and in 2022 from 24 February, on one colour scale (pink = more
-        negative, blue = more positive; values beyond ±30 get the darkest colour). Grey = fewer than 150 rated
-        statements.</span></figcaption>
+        negative, green = more positive; values beyond ±30 get the darkest colour). Grey = fewer than 150 rated
+        statements. Outlined: Finland, Norway, the Baltic states and Poland.</span></figcaption>
     <img src="figures/fig08_tone_map.png" alt="Map of net tone">
   </figure>
 
@@ -468,8 +434,8 @@
 
   <blockquote>"Turkey – Poland got to be the weirdest love on this planet."<span class="who">r/ukraine, July 2022</span></blockquote>
 
-  <p>The real movement in the ranking came from the big military powers. The USA gained 20 points (from −23 to −4),
-    Turkey 19, Canada 15 and the UK 14 (Figure 9); of those 26, Canada climbed from 14th to 2nd place, the UK from 19th to
+  <p>The real movement in the ranking came from four countries: the USA, Turkey, Canada and the UK. The USA gained 20 points (from −23 to −4),
+    Turkey 19, Canada 15 and the UK 14 (Figure 7); of those 26, Canada climbed from 14th to 2nd place, the UK from 19th to
     10th, Turkey from 23rd to 12th. The USA still ends the year slightly negative, because much of the
     talk about it is Americans criticising their own government — a habit the war softened but did not end. Germany
     improved too, from −17 to −11, but remained among the most criticised countries, mostly for its hesitation over
@@ -479,7 +445,7 @@
     <span class="who">r/worldnews, 26 February 2022</span></blockquote>
 
   <h2>3.4 Spoilers: who Reddit turned against</h2>
-  <p>At the other end of Figure 9 stands Hungary, which fell further than any other country: from −14 in 2019 to −32 in
+  <p>At the other end of Figure 7 stands Hungary, which fell further than any other country: from −14 in 2019 to −32 in
     wartime, a drop of 18 points. By the end of 2022 Reddit spoke about Hungary as coldly as about China; only Russia was
     colder. The comments name the same reasons that dominated the news that year: Hungary's government refused to let
     weapons for Ukraine cross its territory, fought for an exemption from the EU oil embargo, and delayed ratifying
@@ -500,22 +466,26 @@
     state."</p>
 
   <figure class="narrow">
-    <figcaption><span class="fn">Figure 9</span>
+    <figcaption><span class="fn">Figure 7</span>
       <span class="ft">Almost every country warmed; Hungary lost 18 points of net tone, more than any other country</span>
       <span class="fs">Change in net tone from 2019 to 2022 (from 24 February), percentage points, with thread-clustered
-        95% confidence intervals. Blue = Russia's neighbours that backed Ukraine; pink = Hungary, Belarus and Iran
-        (Iran's change is the least robust, see Section 4.4).</span></figcaption>
+        95% confidence intervals. Green = countries that warmed (Finland, Norway, the Baltic states, Poland and
+        Ukraine); pink = countries that cooled (Hungary, Belarus, Iran and Russia; Iran's change is the least robust,
+        see Section 4.4); grey = other countries.</span></figcaption>
     <img src="figures/fig09_tone_change.png" alt="Change in net tone by country">
   </figure>
 
   <p>Is a country liked simply because it is talked about? One might expect that the countries that suddenly became
     more visible would also gain sympathy. They did not. Across 22 countries, the change in attention and the change in
-    tone are almost unrelated (r = 0.14; Figure 10). In fact, almost every country was mentioned <em>less</em> often per
+    tone are almost unrelated (r = 0.14; Figure 8). In fact, almost every country was mentioned <em>less</em> often per
     record in 2022 than in 2019, because the war itself crowded everything else out. Poland was mentioned three times
     less often per record and still became warmer; Hungary and Belarus lost attention too, and became colder.</p>
   <p>Did the tone follow what each country did instead? We compared it with the aid each country committed to
     Ukraine between January 2022 and January 2023, in percent of its GDP (Kiel Ukraine Support Tracker; Trebesch et al.,
-    2023), for the 19 countries that are both in our tone analysis and among the tracker's donors. The most generous
+    2023), for the 19 countries that are both in our tone analysis and among the tracker's donors. The paper shows these
+    shares only as a bar chart, so we read the values from the bar lengths (reading error about ±0.003% of GDP; the
+    US value we read, 0.366%, matches the paper's "around 0.37 percent"); because the tests below use only the order
+    of the countries, such small errors could at most swap countries with nearly equal bars. The most generous
     donors were indeed discussed most warmly in wartime (rank correlation 0.64, permutation p = 0.004). But they had
     already been discussed most warmly in 2019, before giving anything (0.54, p = 0.018), and the <em>change</em> in
     tone is only weakly related to aid (0.36, 95% CI −0.15 to 0.72, p = 0.13; 0.15 without India and China). The
@@ -523,22 +493,75 @@
     and Turkey gained most. Aid explains where countries stood better than how far they moved.</p>
 
   <figure>
-    <figcaption><span class="fn">Figure 10</span>
+    <figcaption><span class="fn">Figure 8</span>
       <span class="ft">More attention did not mean more sympathy: the change in tone was unrelated to the change in
         how often a country was mentioned</span>
       <span class="fs">Horizontal: change in mentions per 1,000 records, 2022 (from 24 February) ÷ 2019, log scale.
-        Vertical: change in net tone (pp). Dot size = number of rated statements in wartime.</span></figcaption>
+        Vertical: change in net tone (pp). Dot size = number of rated statements in wartime. Green = Finland and
+        Poland (the Baltic states and Norway are not among the 24 most-discussed countries shown); pink = Hungary,
+        Belarus and Iran.</span></figcaption>
     <img src="figures/fig10_attention_vs_tone.png" alt="Attention vs tone">
   </figure>
 
   <p>These are associations, not proof of cause: news coverage, who joined the conversation in 2022 and coordinated
     activity could all play a part. What the data do show is inertia. The war raised the tone towards almost every
-    country, and the countries that rose or fell most in the ranking — the big military powers up; Hungary, Belarus,
+    country, and the countries that rose or fell most in the ranking — the USA, Turkey, Canada and the UK up; Hungary, Belarus,
     Iran and India down — are the ones whose role in the war was most discussed. Below that level, how Reddit spoke
     about a country in 2022 was largely how it had spoken about it in 2019.</p>
 
-  <h2>3.5 What gets upvoted</h2>
-  <p>The comments that rose to the top of the vote rankings leaned towards solidarity rather than anger. We ranked every wartime comment against the other
+  <h2>3.5 Weapons: what the lasting conversation was about</h2>
+  <p>Once the first wave of attention had passed, the conversation that remained was less about the shock of the invasion and more about the means of fighting it. Its vocabulary changed completely. Comparing which words are most typical of each period
+    (weighted log-odds; Monroe, Colaresi and Quinn, 2008), the language of 2019 is that of a frozen conflict and of
+    history — <em>Crimea</em>, <em>annexation</em>, <em>Georgia</em>, <em>Soviet</em>, <em>elections</em>. The language of
+    wartime 2022 is <em>weapons</em>, <em>soldiers</em>, <em>artillery</em>, <em>civilians</em> and <em>nukes</em>. Putin
+    replaced Trump as the name the conversation turned around: 163 mentions per 1,000 records in wartime, against 13
+    for Trump.</p>
+  <p>Weapons, in particular, became one of the main subjects. In 2019 only about 0.2% of all records discussed
+    Ukraine's weapons; in wartime 2022 at least 4.4% did (Figure 9). These are deliberately conservative numbers. We
+    found weapons talk with a keyword list and then checked the list by hand: for wartime it is right three times out
+    of four, but for 2019 it mostly catches the wrong things — the Second World War "lend-lease", F-16s bought by other
+    countries. Every share is therefore multiplied by the list's measured accuracy, which removes most of the 2019
+    "weapons talk" and leaves a lower bound for 2022.</p>
+
+  <figure class="mid">
+    <figcaption><span class="fn">Figure 9</span>
+      <span class="ft">Talk about Ukraine's weapons grew from almost nothing in 2019 to at least 4% of the wartime
+        conversation</span>
+      <span class="fs">Share of core records that discuss Ukraine's weapons, corrected for keyword precision measured on
+        150 hand-labelled records; dark = support decisions, light = weapons in action; whiskers = 95% CI.</span></figcaption>
+    <img src="figures/fig05_weapons_talk.png" alt="Weapons talk">
+  </figure>
+
+  <p>The weapons in the conversation followed the course of the war almost month by month (Figure 10). In spring Reddit
+    talked about portable weapons for defence — the Stinger, the NLAW, the Javelin. In June it moved to howitzers and the
+    Turkish Bayraktar drones, in July to HIMARS, in September to Western tanks, in October to the Iranian Shahed drones
+    hitting Ukrainian cities, and in December to the Patriot air-defence system. Some of these weapons became
+    characters with their own fan clubs.</p>
+
+  <blockquote>"The HIMARS made it rain."<span class="who">r/ukraine, 2022</span></blockquote>
+
+  <figure>
+    <figcaption><span class="fn">Figure 10</span>
+      <span class="ft">The weapons Reddit talked about followed the war: anti-tank weapons in spring, HIMARS in summer,
+        air defence in winter</span>
+      <span class="fs">Weekly mentions of each weapon name per 1,000 core records in 2022 (3-week rolling average), each
+        row scaled to its own peak (= darkest). Right: week of the peak. Keyword counts of weapon names.</span></figcaption>
+    <img src="figures/fig06_weapons_timeline.png" alt="Weapons timeline">
+  </figure>
+
+  <p>Why weapons? For an audience watching from afar, a named weapon system is concrete in a way a front line is not:
+    it can be counted, compared and argued about, and its arrival is news that ends well. It also gave people a way to
+    judge who was really helping — "Some of us can send HIMARS and Bayraktars," as one user wrote in July. Our hand
+    check adds a nuance: most wartime weapons talk is about weapons in action rather than about the decision to send
+    them (the light part of Figure 9). The question "who sends what" nevertheless runs through the whole year. Three
+    of the four countries that climbed the ranking most in Section 3.3 supplied weapon systems from Figure 10 —
+    HIMARS and Javelins from the USA, NLAWs from the UK, Bayraktar drones from Turkey — but we did not test this
+    link, and the change in tone was only weakly related to aid measured as a share of GDP; by that measure Turkey
+    gave almost nothing.</p>
+
+  <h2>3.6 What gets upvoted</h2>
+  <p>Votes decide which comments readers see first, so we also looked at which tone rose to the top of the rankings.
+    The comments that did leaned slightly towards solidarity rather than anger. We ranked every wartime comment against the other
     comments in the same community and week, and counted how often comments of each tone reached the top 10%
     (Figure 11). Comments praising Ukraine got there 11.9% of the time, against 10.1% for neutral comments — an 18%
     advantage — while comments criticising Ukraine got there only 8.9% of the time. Attacks on Russia did better than
@@ -547,8 +570,9 @@
   <figure class="mid">
     <figcaption><span class="fn">Figure 11</span>
       <span class="ft">Comments praising Ukraine were upvoted more often than attacks on Russia</span>
-      <span class="fs">Share of wartime comments about Ukraine (blue) or Russia (grey) that reach the top 10% of scores in
-        their community and week, by the tone of the statement. Dashed line: all comments (10%).</span></figcaption>
+      <span class="fs">Share of wartime comments about Ukraine (green) or Russia (pink) that reach the top 10% of scores
+        in their community and week, by the tone of the statement; whiskers = thread-clustered 95% CIs. Dashed line:
+        all comments (10%).</span></figcaption>
     <img src="figures/fig11_upvotes.png" alt="Upvotes by tone">
   </figure>
 
@@ -562,8 +586,8 @@
   <figure>
     <figcaption><span class="fn">Figure 12</span>
       <span class="ft">Every community agreed on Russia; they differed in how warmly they spoke about Ukraine</span>
-      <span class="fs">Net tone towards Ukraine (blue) and Russia (grey) in each community, 2022 from 24 February;
-        whiskers = 95% confidence intervals.</span></figcaption>
+      <span class="fs">Net tone towards Ukraine (green) and Russia (pink) in each community, 2022 from 24 February;
+        whiskers = thread-clustered 95% confidence intervals.</span></figcaption>
     <img src="figures/fig12_communities.png" alt="Tone by community">
   </figure>
 </div>
@@ -692,10 +716,8 @@
     (−2.0, CI −6.5 to +2.2) — so these two are the least robust in the table. Three caveats remain. First, "Russia's neighbours that backed Ukraine" is a group we named after seeing the ranking; our
     original hypothesis named only "frontline supporters (Poland, the UK, the Baltic states)", so the ranking is a
     description, not a pre-registered test — and the same six countries already led the 2019 ranking, so their place
-    at the top is not a result of the war. Second, the edge of the group is not sharp. Which country completes the
-    top seven depends on the minimum number of statements: Portugal (+6.1, CI 4.0–8.6, 1,763 statements) if small
-    samples are included, Sweden (+5.0, CI 4.2–5.6) if they are not; in both cases six of the seven border Russia.
-    Latvia (+5.8, CI 4.5–7.2) cannot be told apart statistically from either. Third, we tested whether tone moved
+    at the top is not a result of the war. Second, the edge of the group is not sharp: Latvia (+5.8) cannot be told
+    apart statistically from Sweden (+5.0) or from Portugal (+6.1, based on only 1,763 statements). Third, we tested whether tone moved
     around single events with the same placebo design as for attention: four events and two countries, eight tests.
     Before correction two shifts stood out, a warming towards Ukraine after the Kharkiv counteroffensive (+5.5 pp,
     while 95% of placebo dates fall between −3.1 and +3.6; p = 0.013) and a cooling towards Russia after Bucha
@@ -733,8 +755,10 @@
     communities, with no sampling and no synthetic records. Bots and moderator messages were removed by account name and
     text pattern; coordinated accounts that behave like humans may remain. The data are not representative of the
     public, as Section 2.6 explains: they describe an audience that is mostly young, English-speaking and American.</p>
-  <p>The topic filter was checked on 201 records labelled by an AI model (Claude), blind to the filter's decision, with
-    a written reason for each decision published in the repository. Of the records the filter kept, 90% are on topic
+  <p>The topic filter was checked by hand on 201 random records: 102 that it kept and 99 that it dropped. An AI model
+    (Claude) first proposed a label for each record, blind to the filter's decision, and the first author reviewed all
+    201 labels by hand; the final labels, with a written reason for each decision, are published in the repository.
+    Of the records the filter kept, 90% are on topic
     (95% CI 81–99%) — 95% when the text names Ukraine itself, 67% for comments kept because of their thread. In 2022
     the filter keeps only about half of all relevant records, mostly missing short replies that name no country. For
     2019 the picture is weaker: among the 18 core records of 2019 in the sample, only 10 are on topic. Our 2019
@@ -748,9 +772,9 @@
 
   <p class="lead">On Reddit, attention and judgement behaved in opposite ways. Attention was fast and fragile: it peaked
     three days into the invasion, halved within eleven days, and afterwards came back only in shorter waves, when the
-    battlefield produced news. Judgement was slow and lasting: the net tone towards Ukraine rose from +2 to +18 in a
-    single step at the end of February and then held at +18 to +20 every month until December. People stopped reading
-    about the war long before they stopped taking sides in it.</p>
+    battlefield produced news. Judgement was slow and lasting: the net tone towards Ukraine, already up from +2 to
+    about +8 in January, jumped to +21 in the week of the invasion and then held between +16 and +25 every week until
+    December. People stopped writing about the war long before they stopped taking sides in it.</p>
 
   <p>Several patterns stood out. The war lifted the tone towards almost every country, yet the ranking barely changed:
     the most warmly discussed countries of 2022 — Finland, the Baltic states, Norway and Poland — had led in 2019 too.
@@ -765,7 +789,7 @@
     events and fades within days; judgement, once formed, holds. Warmth towards Ukraine set in at the end of February
     2022 and did not fade with the headlines; towards other countries, the war raised almost every tone but left the
     2019 ranking largely in place, and neither attention nor aid explains well how far a country moved. Only countries whose role in the war was itself the news —
-    the big military powers upward, Hungary downward — changed their place markedly. We cannot prove causes, but for
+    the USA, Turkey, Canada and the UK upward, Hungary downward — changed their place markedly. We cannot prove causes, but for
     anyone reading online opinion, a spike in attention is a poor guide to a lasting change in judgement.</p>
 
   <p>Several questions remain open. <strong>Did it last?</strong> Our data end in December 2022; the failed
@@ -800,7 +824,7 @@
     <figcaption><span class="fn">Figure A1</span>
       <span class="ft">Each of the three events raised attention more than almost every random date</span>
       <span class="fs">Change in daily volume (five days after vs five days before) around every placebo date in the
-        90 days before each event (bars) and around the real event (blue dashed line).</span></figcaption>
+        90 days before each event (grey bars) and around the real event (yellow line).</span></figcaption>
     <img src="figures/figA1_placebo.png" alt="Placebo test">
   </figure>
 

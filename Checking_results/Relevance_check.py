@@ -35,10 +35,10 @@ content of their own ("Can't it be both?", "Link?") even in a war thread.
 Doubtful labels: start the note with "ctx" (relevant only through the thread) or "borderline".
 `evaluate` then also prints a sensitivity check with all doubtful labels set to 0 and to 1.
 
-Labels in this repository: all 201 records were labelled by an AI model (Claude), blind to the
-filter's decision. The 47 doubtful ones were then decided with the thread title as context, after
-the filter's decisions had been seen; the note of each says which thread and why, so a person can
-check them. Running `prepare` again would overwrite the labels, so it refuses when labels exist.
+Labels in this repository: an AI model (Claude) first proposed a label for all 201 records, blind to
+the filter's decision; the 47 doubtful ones were decided with the thread title as context, and the
+note of each says which thread and why. The first author then reviewed all 201 labels by hand
+(December 2026). Running `prepare` again would overwrite the labels, so it refuses when labels exist.
 """
 import sys
 from pathlib import Path
