@@ -372,21 +372,20 @@ def fig_tone_change():
     # Baltic states and Norway
     c = pd.concat([pd.read_csv(CHK / "serious_tone_change.csv"), pd.read_csv(CHK / "serious_table4_weights.csv")])
     c = c[c["weight"] == "1/sqrt(thread_n)"].drop_duplicates("ent").set_index("ent")
-    keep = ["Hungary", "Russia", "Iran", "Belarus", "India", "France", "China", "NATO", "Latvia", "Norway",
-            "Germany", "Estonia", "Lithuania", "Sweden", "Poland", "Finland", "UK", "Israel", "Canada", "Ukraine",
-            "Turkey", "USA"]
-    c = c.loc[[k for k in keep if k in c.index]].sort_values("change")
-    fig, ax = plt.subplots(figsize=(6.6, 5.6))
+    # all 26 countries and organisations of the comparison set (Section 2.4) plus Ukraine and Russia;
+    # colour = direction of the change (grey when the 95% CI includes zero), bold = named in the text
+    c = c.sort_values("change")
+    named = ["USA", "Turkey", "Canada", "UK", "Hungary", "Belarus", "Ukraine", "Russia"]
+    fig, ax = plt.subplots(figsize=(6.6, 6.4))
     for i, (e, r) in enumerate(c.iterrows()):
-        col = POS if e in NEIGH or e == "Ukraine" else NEG if e in SPOIL or e == "Russia" else GREY
-        ax.plot([r["lo"], r["hi"]], [i, i], color=col, lw=1.6, alpha=0.55 if col == GREY else 0.8)
-        ax.scatter(r["change"], i, s=44, color=col, zorder=3, edgecolor=SURFACE, lw=1)
+        col = POS if r["lo"] > 0 else NEG if r["hi"] < 0 else GREY
+        ax.plot([r["lo"], r["hi"]], [i, i], color=col, lw=1.5, alpha=0.75)
+        ax.scatter(r["change"], i, s=40 if e in named else 30, color=col, zorder=3, edgecolor=SURFACE, lw=1)
         ax.text(r["hi"] + 0.6 if r["change"] >= 0 else r["lo"] - 0.6, i, signed(r["change"], 1), va="center",
-                ha="left" if r["change"] >= 0 else "right", fontsize=7.9, color=INK2)
-    ax.set_yticks(range(len(c)), c.index)
+                ha="left" if r["change"] >= 0 else "right", fontsize=7.6, color=INK2)
+    ax.set_yticks(range(len(c)), c.index, fontsize=8.4)
     for lab in ax.get_yticklabels():
-        e = lab.get_text()
-        if e in NEIGH + SPOIL + ["Ukraine", "Russia"]:
+        if lab.get_text() in named:
             lab.set_color(INK)
             lab.set_fontweight("bold")
     ax.axvline(0, color=INK2, lw=0.8)
@@ -395,10 +394,9 @@ def fig_tone_change():
     ax.grid(axis="x")
     ax.xaxis.set_major_formatter(fmt_signed())
     ax.set_xlabel("Change in net tone, 2019 → 2022 from 24 February (pp)")
-    h = [mpl.lines.Line2D([], [], color=col, marker="o", lw=1.6, ms=6) for col in (POS, NEG, GREY)]
-    ax.legend(h, ["warmed: Finland, Norway, the Baltic states, Poland, Ukraine",
-               "cooled: Hungary, Belarus, Iran, Russia", "other countries"],
-              loc="upper left", handlelength=1.6)
+    h = [mpl.lines.Line2D([], [], color=col, marker="o", lw=1.5, ms=6) for col in (POS, NEG, GREY)]
+    ax.legend(h, ["warmed", "cooled", "95% CI includes zero"], loc="lower right", handlelength=1.6,
+              bbox_to_anchor=(1.0, 0.02))
     save(fig, "fig09_tone_change")
 
 

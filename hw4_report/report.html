@@ -52,7 +52,7 @@
   /* figures */
   figure { margin: 1.1em 0 1.3em 0; break-inside: avoid; }
   figure img { width: 100%; display: block; }
-  figure.narrow img { width: 80%; margin: 0 auto; }
+  figure.narrow img { width: 72%; margin: 0 auto; }
   figure.mid img { width: 90%; margin: 0 auto; }
   figcaption { margin-bottom: 2.2mm; }
   .fn { font-size: 8pt; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--blue); }
@@ -129,13 +129,14 @@
       invasion. It peaked three days into the war, halved within eleven days, and never fell back to peacetime levels.</li>
     <li><strong>Sympathy for Ukraine jumped within a week and stayed.</strong> Net tone towards Ukraine averaged +2 in
       2019 and rose to +6…+9 in January 2022; in the week of the invasion it jumped to +21 and then held between +16
-      and +25 every week until December (average +19), long after attention had faded. Towards Russia it fell from −41
-      to −48. Checks of the model suggest both shifts are, if
-      anything, understated.</li>
-    <li><strong>Other countries: everyone warmed, the ranking held, Hungary fell.</strong> 18 of the 22 most-discussed
-      countries were discussed more warmly in wartime, but their order barely changed (rank correlation 0.75 between
-      2019 and 2022): Finland, the Baltic states, Norway and Poland, among the least criticised countries in 2019, were
-      the warmest in wartime. The USA, Turkey, Canada and the UK climbed most (Canada from 14th to 2nd, the UK from 19th to 10th).
+      and +25 every week until December (average +19), long after attention had faded; checks of the model suggest this
+      rise is, if anything, understated. Towards Russia, already the most negative, it fell from −41 to −48, a smaller
+      change that lies within the range a shift in the model's errors could produce.</li>
+    <li><strong>Other countries: everyone warmed, the ranking held, Hungary fell.</strong> Of the 26 countries and
+      organisations we compare, 22 were discussed more warmly in wartime, but their order barely changed (rank
+      correlation 0.75 between 2019 and 2022): Finland, the Baltic states, Norway and Poland, among the least criticised
+      in 2019, were the warmest European countries in wartime. The USA, Turkey, Canada and the UK climbed most (Canada
+      from 14th to 2nd place, the UK from 19th to 10th).
       Hungary fell further than any other country, from −14 to −32, and ended the year as coldly discussed as China.</li>
     <li><strong>Weapons.</strong> The conversation that remained after the first weeks turned to the means of fighting:
       talk about Ukraine's weapons, both those it was sent and those it used, grew from about 0.2% of all records in
@@ -224,7 +225,7 @@
 
   <h2>2.2 From the raw archive to the analysis dataset</h2>
   <p>In the study periods the seven communities produced 37.8 million posts and comments. Four steps turned them into
-    the dataset we analyse (Figure 1).</p>
+    the dataset we analyse (Figure 1); Table 1 gives its size in each period.</p>
   <p><strong>Cleaning.</strong> We removed bots and moderator messages (known bot accounts and texts such as "I am a
     bot"), duplicates, and texts shorter than three words — a threshold kept low on purpose, so that "Thank you Poland"
     still counts.</p>
@@ -283,6 +284,13 @@
     country) pair is rated negative, neutral or positive; in total the model rated 10.4 million pairs.</p>
   <p>We summarise tone as <strong>net tone</strong>: the share of positive statements minus the share of negative ones,
     in percentage points (pp). A net tone of +10 means positive statements outnumber negative ones by ten points.</p>
+  <p><strong>Which countries we compare.</strong> Ukraine and Russia are discussed separately. For all other countries
+    we use a fixed set of 26: the 22 countries and organisations (including NATO, the EU and the UN) that were among
+    the 24 most discussed in wartime and had at least 150 rated statements in 2019 and 500 in wartime — the set we
+    defined in our exploratory analysis — plus Norway and the three Baltic states, which we added because Section 3.3
+    is about them. Ranks such as "14th" are places among these 26. The set leaves out some countries discussed almost
+    as often, for example Australia (+10.8 in wartime) and the Netherlands. The comparison of attention and tone
+    (Figure 8) keeps the original 22, so that the test is the one we specified before seeing these results.</p>
 
   <h2>2.5 How we checked the automatic labels</h2>
   <p>Three parts of the pipeline rely on automatic decisions, and each was checked against a labelled sample. The
@@ -321,7 +329,7 @@
 </div>
 
 <!-- ============================================================ FINDINGS -->
-<div class="section">
+<div class="section" style="break-before: auto; margin-top: 9mm;">
   <h1><span class="num">3</span>Findings</h1>
 
   <h2>3.1 From Washington to the front line</h2>
@@ -405,13 +413,14 @@
   </figure>
 
   <h2>3.3 Neighbours: warm before the war, warmer during it</h2>
-  <p>The tone towards everyone else changed less than the map suggests. The countries discussed most warmly in
-    wartime were Russia's neighbours on the Baltic and in the north: <strong>Finland (+8.5), Lithuania (+7.9), Estonia
-    (+7.5), Norway (+7.1), Poland (+6.6) and Latvia (+5.8)</strong> (Figure 6). But the same six countries were
-    already the six most warmly discussed countries in 2019, when all of them stood between −2 and +2 and most of
-    Europe was negative. The war lifted almost everyone: 18 of the 22 most-discussed countries warmed, by a median of
-    5 points, and each of the six gained a typical 5 to 10. The ranking itself barely moved; across the 26 countries
-    and organisations we rate, the rank correlation between 2019 and wartime 2022 is 0.75. On the map of Europe the change is hard to
+  <p>The tone towards everyone else changed less than the map suggests. Among European countries, the ones discussed
+    most warmly in wartime were Russia's neighbours on the Baltic and in the north: <strong>Finland (+8.5), Lithuania
+    (+7.9), Estonia (+7.5), Norway (+7.1), Poland (+6.6) and Latvia (+5.8)</strong> (Figure 6); outside Europe, Canada
+    (+8.1) was as warm. But the same six were already the six least criticised countries of our set in 2019, when all
+    of them stood between −2 and +2 and most of Europe was negative. The war lifted almost everyone: of the 26
+    countries and organisations we compare (Section 2.4), 22 warmed, by a median of 6 points, and each of the six
+    gained a typical 5 to 10 (Figure 7). The ranking itself barely moved; across the 26, the rank correlation between
+    2019 and wartime 2022 is 0.75. On the map of Europe the change is hard to
     miss — in 2019 almost the whole continent is a pale pink, in 2022 the north-east turns green — but the north-east
     was the least negative corner before the war too. Belarus, the one neighbour that stood with Russia, sits far below
     at −10.</p>
@@ -435,8 +444,8 @@
   <blockquote>"Turkey – Poland got to be the weirdest love on this planet."<span class="who">r/ukraine, July 2022</span></blockquote>
 
   <p>The real movement in the ranking came from four countries: the USA, Turkey, Canada and the UK. The USA gained 20 points (from −23 to −4),
-    Turkey 19, Canada 15 and the UK 14 (Figure 7); of those 26, Canada climbed from 14th to 2nd place, the UK from 19th to
-    10th, Turkey from 23rd to 12th. The USA still ends the year slightly negative, because much of the
+    Turkey 19, Canada 15 and the UK 14 (Figure 7). Among the 26 (without Ukraine and Russia), Canada climbed from 14th
+    to 2nd place, the UK from 19th to 10th and Turkey from 23rd to 12th. The USA still ends the year slightly negative, because much of the
     talk about it is Americans criticising their own government — a habit the war softened but did not end. Germany
     improved too, from −17 to −11, but remained among the most criticised countries, mostly for its hesitation over
     weapons and its dependence on Russian gas.</p>
@@ -469,14 +478,14 @@
     <figcaption><span class="fn">Figure 7</span>
       <span class="ft">Almost every country warmed; Hungary lost 18 points of net tone, more than any other country</span>
       <span class="fs">Change in net tone from 2019 to 2022 (from 24 February), percentage points, with thread-clustered
-        95% confidence intervals. Green = countries that warmed (Finland, Norway, the Baltic states, Poland and
-        Ukraine); pink = countries that cooled (Hungary, Belarus, Iran and Russia; Iran's change is the least robust,
-        see Section 4.4); grey = other countries.</span></figcaption>
+        95% confidence intervals, for the 26 countries and organisations we compare (Section 2.4) plus Ukraine and
+        Russia. Green = warmed, pink = cooled, grey = the interval includes zero. Bold: countries discussed in the text.
+        Iran's change is the least robust (Section 4.4).</span></figcaption>
     <img src="figures/fig09_tone_change.png" alt="Change in net tone by country">
   </figure>
 
   <p>Is a country liked simply because it is talked about? One might expect that the countries that suddenly became
-    more visible would also gain sympathy. They did not. Across 22 countries, the change in attention and the change in
+    more visible would also gain sympathy. They did not. Across the 22 countries and organisations of our original set, the change in attention and the change in
     tone are almost unrelated (r = 0.14; Figure 8). In fact, almost every country was mentioned <em>less</em> often per
     record in 2022 than in 2019, because the war itself crowded everything else out. Poland was mentioned three times
     less often per record and still became warmer; Hungary and Belarus lost attention too, and became colder.</p>
@@ -497,9 +506,9 @@
       <span class="ft">More attention did not mean more sympathy: the change in tone was unrelated to the change in
         how often a country was mentioned</span>
       <span class="fs">Horizontal: change in mentions per 1,000 records, 2022 (from 24 February) ÷ 2019, log scale.
-        Vertical: change in net tone (pp). Dot size = number of rated statements in wartime. Green = Finland and
-        Poland (the Baltic states and Norway are not among the 24 most-discussed countries shown); pink = Hungary,
-        Belarus and Iran.</span></figcaption>
+        Vertical: change in net tone (pp). Dot size = number of rated statements in wartime. The 22 countries and
+        organisations of our original set (Section 2.4; Norway and the Baltic states are not part of it). Green =
+        Finland and Poland; pink = Hungary, Belarus and Iran.</span></figcaption>
     <img src="figures/fig10_attention_vs_tone.png" alt="Attention vs tone">
   </figure>
 
@@ -597,7 +606,8 @@
   <h1><span class="num">4</span>Evidence for the Key Findings</h1>
   <p class="lead">Each finding could, in principle, be an artefact — of a busy news week, of a keyword list catching the
     wrong words, of a model misreading sarcasm, or of a few enormous threads. This section shows what we did to rule
-    these out, and what remains uncertain.</p>
+    these out, and what remains uncertain. Table 2 summarises the checks; Table A1 in the Appendix shows what became
+    of each hypothesis of our exploratory analysis.</p>
 
   <table>
     <caption>Table 2. How each finding was tested</caption>
@@ -639,7 +649,8 @@
   <p>Because the weapons finding rests on a keyword list, the first author labelled 150 core records by hand, blind to
     the keyword decision: 25 flagged and 25 unflagged records in each period. Each record was labelled as
     <em>support</em> (sending, promising, asking for or debating weapons for Ukraine), <em>weapons in use</em> (Ukraine's
-    weapons discussed without the support itself) or <em>neither</em>.</p>
+    weapons discussed without the support itself) or <em>neither</em>. Table 3 compares these labels with the keyword
+    flag.</p>
 
   <table>
     <caption>Table 3. Hand labels against the keyword flag (150 records)</caption>
@@ -736,7 +747,8 @@
     <tr><td>Ukraine</td><td class="n">8.9% (8.8–9.1)</td><td class="n">10.1% (10.0–10.2)</td><td class="n"><b>11.9%</b> (11.8–12.0)</td></tr>
     <tr><td>Russia</td><td class="n"><b>10.8%</b> (10.7–10.9)</td><td class="n">9.9% (9.8–10.0)</td><td class="n">10.5% (10.3–10.7)</td></tr>
   </table>
-  <p>Ranking comments within their own community and week removes the effect of community size and busy news days;
+  <p>Table 5 shows the result. Ranking comments within their own community and week removes the effect of community
+    size and busy news days;
     across all wartime comments the share in the top 10% is 10.0%, as it should be. None of the intervals for the key
     comparisons overlap: praise for Ukraine carries an 18% advantage over neutral comments, attacks on Russia a 9% one.
     In absolute terms both effects are small, one to two percentage points. Scores were recorded when the archive was
@@ -845,7 +857,7 @@
     <tr><td>H4. Wartime discussion is far more concentrated in megathreads</td><td>Not supported</td><td>on equal numbers of threads, the largest 1% hold 40% of wartime records (CI 36–44%) vs 36% in 2019 (CI 34–38%); only the pre-war weeks stand out (54%)</td></tr>
     <tr><td>H5. Attention shifts from the USA towards European neighbours</td><td>Not supported</td><td>the USA leads every month; most countries are mentioned less as the war crowds them out</td></tr>
     <tr><td>H6. Military aid and sanctions dominate; energy rises in autumn</td><td>Revised</td><td>weapons talk grows strongly (checked by hand); other support types not validated</td></tr>
-    <tr><td>H7. Ukraine warmer, Russia colder; Hungary colder; frontline supporters warmer</td><td>Supported</td><td>all parts hold with clustered CIs (Table 4); but 18 of 22 countries warmed, and the frontline supporters were already the warmest in 2019</td></tr>
+    <tr><td>H7. Ukraine warmer, Russia colder; Hungary colder; frontline supporters warmer</td><td>Supported</td><td>all parts hold with clustered CIs (Table 4); but 22 of the 26 countries we compare warmed, and the frontline supporters were already the warmest in 2019</td></tr>
     <tr><td>H8. Countries discussed more are also discussed more warmly</td><td>Not supported</td><td>r = 0.14 (CI −0.22 to 0.53, permutation p = 0.54) across 22 countries</td></tr>
     <tr><td>H9. Support for Ukraine and criticism of Russia get more upvotes</td><td>Partly</td><td>praise for Ukraine +18%, attacks on Russia +9% vs neutral</td></tr>
   </table>
