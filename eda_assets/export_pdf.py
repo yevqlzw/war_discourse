@@ -15,7 +15,7 @@ import nbformat
 from nbconvert import WebPDFExporter
 
 ROOT = Path(__file__).resolve().parent.parent          # repository root (where eda.ipynb is)
-src = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "eda.ipynb"
+src = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "eda_final.ipynb"
 out = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "3_12.pdf"
 
 if sys.platform.startswith("win"):
