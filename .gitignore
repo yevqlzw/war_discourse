@@ -1,36 +1,32 @@
-# raw and generated data (large, rebuilt by the scripts)
-output/
-data/*
-!data/reactions/
-data/reactions/*
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.idea/
+.ipynb_checkpoints/
+*.egg-info/
 
-# keep the hand-labelled samples and the final summaries
-!data/reactions/gold_sample.csv
-!data/reactions/train_sample.csv
-!data/reactions/train_sample2.csv
-!data/reactions/summary_by_period.csv
-!data/reactions/summary_by_month.csv
+# Jupyter / local caches
+data/intermediate/eda_cache.pkl
+*.tmp
+*.log
 
-# models downloaded from Colab
+# Raw and generated data (large files are stored outside Git)
+data/raw/*
+!data/raw/.gitkeep
+data/intermediate/*
+!data/intermediate/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+
+# Large reaction-model artifacts; keep hand-labelled/reference files and gold predictions
+data/reactions/pairs_all.csv.gz
+data/reactions/reaction_pairs.csv
+data/reactions/reactions_all.csv
+data/reactions/reactions_ft.csv
+data/reactions/model_ft*/
 model_ft*/
 
-# python / IDE
-__pycache__/
-*.pyc
-.venv/
-.idea/
-
-
-# великі згенеровані дані
-Data_parsing/data/*.csv
-Data_parsing/data/*.pkl
-Data_parsing/data/reactions/pairs_all.csv.gz
-Data_parsing/data/reactions/reaction_pairs.csv
-Data_parsing/data/reactions/reactions_all.csv
-Data_parsing/data/reactions/reactions_ft.csv
-
-# службові папки Python і Jupyter
-__pycache__/
-.ipynb_checkpoints/
-# local backups of the HW4 report
-hw4_report/backup/
+# Local report backups
+reports/**/backup/
